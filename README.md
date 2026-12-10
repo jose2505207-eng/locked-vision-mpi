@@ -12,6 +12,8 @@ In most factories today, step compliance is trust-based: the operator clicks Nex
 
 Built at the UC Berkeley AI Hackathon 2026. It is a prototype, not a validated or production MES.
 
+**▶ [Watch the video on YouTube](https://www.youtube.com/shorts/rM6oZcoZ-B0)**
+
 ![Locked Vision MPI: the MES is the source of truth, vision is evidence, the state machine is the judge, and the operator UI obeys. A camera view shows a green block detected in the assembly zone, which unlocks the Next Step button, while moving the blue block first is blocked and logged](docs/assets/overview.png)
 
 ## The core idea
