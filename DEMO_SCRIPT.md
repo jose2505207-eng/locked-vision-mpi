@@ -34,31 +34,31 @@ mock vision evidence). For a physical demo, replace those with real camera pushe
   If the camera moved, we'd refuse to start."
 
 ### 2. Correct step passes
-- Click **▶ Start Work Order** on WO-1001. Step 1 shows: *Move the RED block to
-  the ASSEMBLY ZONE.* Next is **🔒 LOCKED**.
-- Click **Red → assembly**, then **Verify Step (check vision)**.
+- Click **▶ Start Work Order** on WO-1001. Step 1 shows: *Move the GREEN block
+  from GREEN HOME to the ASSEMBLY ZONE.* Next is **🔒 LOCKED**.
+- Click **Green → assembly**, then **Verify Step (check vision)**.
 - Banner turns green, gate reads **✓ Verified**, **NEXT STEP →** unlocks.
 - Click **NEXT STEP →**. Now on step 2.
-- *Say:* "The button was physically locked until the camera proved the red block
+- *Say:* "The button was physically locked until the camera proved the green block
   was actually in the assembly zone."
 
 ### 3. Wrong sequence is blocked
-- On step 2 (or restart at step 1 to make it crisp), click **Wrong move (blue
-  first)**, then **Verify Step**.
-- Loud red banner: *"Out of sequence: blue_block is in assembly_zone, but step N
-  requires …"*. Next stays **🔒 LOCKED**. The failure appears in the **Audit Log**.
+- Restart at step 1, click **Wrong move (blue first)**, then **Verify Step**.
+- Loud red banner explaining the block was placed out of sequence. Next stays
+  **🔒 LOCKED**. The failure appears in the **Audit Log**.
 - *Say:* "Wrong part, wrong order — the system blocks it and logs it as evidence.
   No skipping, no faking the click."
 - Recover: post the correct scenario, Verify, advance.
 
-### 4. Final 6S blocks close until tools are returned
-- Drive to the end (Blue → assembly; **Tool 1 removed** → blocked → **Tool 1
-  returned** → pass; Yellow → assembly; **Finished → complete**; Next).
-- The Final 6S panel appears. Click **6S: tool missing** → **Run Final 6S Check**
-  → blocked: *"tool_1 must be returned to tool_1_home."*
-- Click **6S: all home** → **Run Final 6S Check** → **✅ WORK ORDER CLOSED**.
-- *Say:* "The work order cannot close until the station is reset — tools home,
-  parts home, assembly clear. 6S enforced by vision."
+### 4. Final 6S blocks close until the station is clear
+- Drive to the end, verifying and advancing after each: **Blue → assembly**,
+  **Red → assembly**, **Yellow → assembly**, **All blocks → complete**.
+- The Final 6S panel appears. Click **Green → assembly** (a block left in the
+  assembly zone) → **Run Final 6S Check** → blocked: *"Final 6S blocked: clear
+  the assembly zone (found green block)."*
+- Click **6S: assembly clear** → **Run Final 6S Check** → **✅ WORK ORDER CLOSED**.
+- *Say:* "The work order cannot close until the station is reset. 6S enforced
+  by vision."
 
 ---
 
@@ -70,7 +70,7 @@ mock vision evidence). For a physical demo, replace those with real camera pushe
   evidence, then **Verify Step** — the backend is stateless about the *button*,
   it only trusts the last posted evidence.
 - **Total fallback:** run `backend/smoke_test.py` live — it walks the entire
-  flow (start → block → pass → tool → 6S → closed) and prints PASS/FAIL for each
+  flow (start → block → pass → 6S → closed) and prints PASS/FAIL for each
   of the four moments.
 
 ---
