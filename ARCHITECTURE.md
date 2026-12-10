@@ -61,7 +61,7 @@ with **no backend changes**:
 ```json
 {
   "objects": [
-    { "object": "red_block", "zone": "assembly_zone", "bbox": [x1,y1,x2,y2], "confidence": 0.98 }
+    { "object": "green_block", "zone": "assembly_zone", "bbox": [x1,y1,x2,y2], "confidence": 0.98 }
   ],
   "source": "mock",
   "scenario": "step1_done"
@@ -74,12 +74,14 @@ with **no backend changes**:
 
 | Step | Type | Rule |
 |---|---|---|
-| 1 | move | `red_block` → `assembly_zone` |
+| 1 | move | `green_block` → `assembly_zone` |
 | 2 | move | `blue_block` → `assembly_zone` |
-| 3 | tool_use | `tool_1` leaves `tool_1_home` **and returns** |
+| 3 | move | `red_block` → `assembly_zone` |
 | 4 | move | `yellow_block` → `assembly_zone` |
-| 5 | move | `finished_assembly` → `complete_zone` |
-| Final 6S | gate | tools home · `green_block` home · assembly clear · finished in complete |
+| 5 | move_all | all four blocks → `complete_zone` |
+| Final 6S | gate | `assembly_zone` clear |
+
+Steps 1–4 are cumulative: every block placed so far must still be in the assembly zone.
 
 ## Why the gate cannot be bypassed
 
